@@ -1,0 +1,135 @@
+﻿<UserControl x:Class="HospitalSystem.WPF.MVVM.Views.PacientesGestorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="clr-namespace:HospitalSystem.WPF.MVVM.Views"
+             mc:Ignorable="d"
+             d:DesignHeight="650"
+             d:DesignWidth="900">
+    <UserControl.Background>
+        <ImageBrush ImageSource="/MVVM/Views/background.jpg" Opacity="0.35"/>
+    </UserControl.Background>
+
+    <Grid Margin="20">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- =============================
+             BARRA SUPERIOR – BUSCADOR
+           ============================= -->
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Top" Margin="5,16,-5,0" Grid.Row="1">
+            
+            <!-- Input de búsqueda -->
+            <TextBox Width="220"
+                     Height="42"
+                     Margin="0 0 15 0"
+                     Style="{StaticResource InputConPlaceholder}"
+                     Tag="Buscar por ID..."
+                     Text="{Binding FiltroId, UpdateSourceTrigger=PropertyChanged}"
+                     />
+
+            <!-- Botón crear paciente -->
+            <Button Content="Crear paciente"
+                    Width="160"
+                    Style="{StaticResource BotonRedondo}"
+                    Click="BtnCrearPaciente_Click"
+                    >
+                <Button.Background>
+                    <SolidColorBrush Color="#FF1A1A2E" Opacity="0.7"/>
+                </Button.Background>
+            </Button>
+        </StackPanel>
+        <!-- BOTÓN VOLVER – ESQUINA INFERIOR DERECHA -->
+        <Button Content="Volver"
+        Width="140"
+        Height="45"
+        HorizontalAlignment="Right"
+        VerticalAlignment="Bottom"
+        Margin="0 0 20 20"
+        Click="BtnVolver_Click"
+        Style="{StaticResource BotonRedondo}">
+            <Button.Background>
+                <SolidColorBrush Color="#FF222250" Opacity="0.85"/>
+            </Button.Background>
+        </Button>
+
+        <!-- =====================================
+             LISTA DE PACIENTES (CARDS)
+        ======================================= -->
+        <ScrollViewer Grid.Row="1"
+               VerticalScrollBarVisibility="Auto" Margin="0,59,0,-34">
+
+            <ItemsControl ItemsSource="{Binding TarjetasFiltradas}" Height="516">
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+
+                        <Border Background="#1A1A2E"
+                        CornerRadius="14"
+                        Padding="15"
+                        Margin="0 0 0 12"
+                        BorderBrush="#2E2E46"
+                        BorderThickness="1.4"
+                        Opacity="0.8">
+                            <!-- AQUÍ -->
+
+                            <Grid>
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Datos -->
+                                <StackPanel Orientation="Vertical">
+
+                                    <TextBlock Text="{Binding Nombre}"
+                                       FontFamily="{StaticResource FontBold}"
+                                       FontSize="20"
+                                       Foreground="White"/>
+
+                                    <TextBlock Text="{Binding Apellido}"
+                                       FontFamily="{StaticResource FontRegular}"
+                                       FontSize="16"
+                                       Foreground="#AAFFFFFF"
+                                       Margin="0 -4 0 4"/>
+
+                                    <TextBlock Text="ID:"
+                                       FontFamily="{StaticResource FontBold}"
+                                       Foreground="#FFAED0FF"
+                                       FontSize="14"/>
+
+                                    <TextBlock Text="{Binding IdPaciente}"
+                                       FontFamily="{StaticResource FontRegular}"
+                                       Foreground="#CCFFFFFF"/>
+                                </StackPanel>
+
+                                <!-- Botón seleccionar -->
+                                <Button Grid.Column="1"
+                                Content="Ver"
+                                Width="90"
+                                Height="36"
+                                Margin="10 0 0 0"
+                                Style="{StaticResource BotonRedondo}"
+                                Command="{Binding DataContext.VerPacienteCommand,
+                                                  RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                CommandParameter="{Binding}"/>
+                            </Grid>
+
+                        </Border>
+
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+
+            </ItemsControl>
+        </ScrollViewer>
+
+
+    </Grid>
+</UserControl>
+
+

@@ -1,0 +1,124 @@
+﻿<UserControl x:Class="HospitalSystem.WPF.MVVM.Views.VerMedicoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="650"
+             d:DesignWidth="900">
+
+    <!-- FONDO -->
+    <UserControl.Background>
+        <ImageBrush ImageSource="/MVVM/Views/background.jpg"
+                    Opacity="0.35"/>
+    </UserControl.Background>
+
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- TÍTULO -->
+        <TextBlock Text="Información del médico"
+                   FontSize="40"
+                   Foreground="White"
+                   FontFamily="{StaticResource FontBold}"
+                   HorizontalAlignment="Center"
+                   Margin="0 10 0 25"/>
+
+        <!-- TARJETA -->
+        <Border Grid.Row="1"
+                Background="#1A1A2E"
+                Padding="40"
+                CornerRadius="25"
+                BorderBrush="#2E2E46"
+                BorderThickness="1.5"
+                Opacity="0.92">
+
+            <StackPanel>
+
+                <!-- ID -->
+                <TextBlock Text="ID del médico"
+                           FontSize="16"
+                           Foreground="#AEDDFF"
+                           FontFamily="{StaticResource FontBold}"/>
+
+                <TextBox Text="{Binding IdMedico}"
+                         IsReadOnly="True"
+                         Height="40"
+                         Margin="0 5 0 15"
+                         Style="{StaticResource InputConPlaceholder}"/>
+
+                <!-- Nombre -->
+                <TextBlock Text="Nombre completo"
+                           FontSize="16"
+                           Foreground="#AEDDFF"
+                           FontFamily="{StaticResource FontBold}"/>
+
+                <TextBox Text="{Binding Nombre}"
+                         Height="40"
+                         Margin="0 5 0 15"
+                         Style="{StaticResource InputConPlaceholder}"/>
+
+                <!-- Especialidad -->
+                <TextBlock Text="Especialidad"
+                           FontSize="16"
+                           Foreground="#AEDDFF"
+                           FontFamily="{StaticResource FontBold}"/>
+
+                <TextBox Text="{Binding Especialidad}"
+                         Height="40"
+                         Margin="0 5 0 15"
+                         Style="{StaticResource InputConPlaceholder}"/>
+
+                <!-- Teléfono -->
+                <TextBlock Text="Teléfono"
+                           FontSize="16"
+                           Foreground="#AEDDFF"
+                           FontFamily="{StaticResource FontBold}"/>
+
+                <TextBox Text="{Binding Telefono}"
+                         Height="40"
+                         Margin="0 5 0 25"
+                         Style="{StaticResource InputConPlaceholder}"/>
+
+                <!-- BOTONES -->
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Margin="0 20 0 0">
+
+                    <!-- GUARDAR -->
+                    <Button Content="Guardar cambios"
+                            Width="180"
+                            Height="45"
+                            FontSize="16"
+                            Command="{Binding GuardarCommand}"
+                            Margin="0 0 15 0"
+                            Style="{StaticResource BotonRedondo}">
+                        <Button.Background>
+                            <SolidColorBrush Color="#1FA87A"
+                                             Opacity="0.85"/>
+                        </Button.Background>
+                    </Button>
+
+                    <!-- VOLVER -->
+                    <Button Content="Volver"
+                            Width="140"
+                            Height="45"
+                            FontSize="16"
+                            Command="{Binding VolverCommand}"
+                            Style="{StaticResource BotonRedondo}">
+                        <Button.Background>
+                            <SolidColorBrush Color="#1A1A2E"
+                                             Opacity="0.75"/>
+                        </Button.Background>
+                    </Button>
+
+                </StackPanel>
+
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</UserControl>

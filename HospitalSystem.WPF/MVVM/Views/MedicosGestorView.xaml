@@ -1,0 +1,151 @@
+﻿<UserControl x:Class="HospitalSystem.WPF.MVVM.Views.MedicosGestorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="650"
+             d:DesignWidth="900">
+
+    <!-- Fondo -->
+    <UserControl.Background>
+        <ImageBrush ImageSource="/MVVM/Views/background.jpg"
+                    Opacity="0.35"/>
+    </UserControl.Background>
+
+    <Grid Margin="20">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- =======================================
+             BARRA SUPERIOR (BUSCADOR + BOTÓN CREAR)
+        ======================================== -->
+        <StackPanel Orientation="Horizontal"
+                    VerticalAlignment="Top"
+                    Margin="5,16,0,0">
+
+            <!-- Buscador -->
+            <TextBox Width="240"
+                     Height="42"
+                     Margin="0 0 15 0"
+                     Tag="Buscar médico..."
+                     Text="{Binding Filtro, UpdateSourceTrigger=PropertyChanged}"
+                     Style="{StaticResource InputConPlaceholder}"/>
+
+            <!-- Botón Crear Médico -->
+            <Button Content="Crear médico"
+                    Width="160"
+                    Style="{StaticResource BotonRedondo}"
+                    Click="BtnCrearMedico_Click">
+
+                <Button.Background>
+                    <SolidColorBrush Color="#FF1A1A2E" Opacity="0.7"/>
+                </Button.Background>
+
+            </Button>
+
+        </StackPanel>
+
+        <!-- ======================================
+             LISTA DE MÉDICOS
+        ======================================= -->
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      Margin="0,65,0,55">
+
+            <ItemsControl ItemsSource="{Binding TarjetasFiltradas}" Opacity="0.8">
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+
+                        <Border Background="#1A1A2E"
+                                CornerRadius="14"
+                                Padding="15"
+                                Margin="0 0 0 12"
+                                BorderBrush="#2E2E46"
+                                BorderThickness="1.4"
+                                Opacity="0.85">
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- DATOS DEL MÉDICO -->
+                                <StackPanel Orientation="Vertical">
+
+                                    <TextBlock Text="{Binding Nombre}"
+                                               FontSize="20"
+                                               Foreground="White"
+                                               FontFamily="{StaticResource FontBold}"/>
+
+                                    <TextBlock Text="{Binding Especialidad}"
+                                               FontSize="16"
+                                               Foreground="#AAFFFFFF"
+                                               Margin="0 -4 0 4"/>
+
+                                    <TextBlock Text="ID:"
+                                               Foreground="#FFAED0FF"
+                                               FontFamily="{StaticResource FontBold}"
+                                               FontSize="14"/>
+
+                                    <TextBlock Text="{Binding IdMedico}"
+                                               Foreground="#FFFFFF"
+                                               FontFamily="{StaticResource FontRegular}"/>
+
+                                    <TextBlock Text="Teléfono:"
+                                               Foreground="#FFAED0FF"
+                                               FontFamily="{StaticResource FontBold}"
+                                               Margin="0 5 0 0"/>
+
+                                    <TextBlock Text="{Binding Telefono}"
+                                               Foreground="#FFFFFF"
+                                               FontFamily="{StaticResource FontRegular}"/>
+                                </StackPanel>
+
+                                <!-- BOTÓN VER -->
+                                <Button Grid.Column="1"
+                                        Content="Ver"
+                                        Width="90"
+                                        Height="36"
+                                        Margin="10 0 0 0"
+                                        Command="{Binding DataContext.VerMedicoCommand,
+                                                          RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"
+                                        Style="{StaticResource BotonRedondo}"/>
+
+                            </Grid>
+
+                        </Border>
+
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+
+            </ItemsControl>
+
+        </ScrollViewer>
+
+        <!-- ======================================
+             BOTÓN VOLVER AL MENÚ PRINCIPAL
+        ======================================= -->
+        <Button Content="Volver"
+                Width="150"
+                Height="45"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Margin="0 0 10 10"
+                Click="BtnVolver_Click"
+                FontFamily="{StaticResource FontRegular}"
+                FontSize="18"
+                Background="#222250"
+                Foreground="White"
+                BorderThickness="0"
+                Cursor="Hand"/>
+
+    </Grid>
+
+</UserControl>

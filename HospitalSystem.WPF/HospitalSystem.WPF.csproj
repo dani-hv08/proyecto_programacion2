@@ -1,0 +1,69 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="background.jpg" />
+    <None Remove="backgroundlogin.jpg" />
+    <None Remove="backgroundlogin2.jpg" />
+    <None Remove="Fondo1.jpg" />
+    <None Remove="Fonts\PlayfairDisplay-Black.otf" />
+    <None Remove="Fonts\PlayfairDisplay-BlackItalic.otf" />
+    <None Remove="Fonts\PlayfairDisplay-Bold.otf" />
+    <None Remove="Fonts\PlayfairDisplay-BoldItalic.otf" />
+    <None Remove="Fonts\PlayfairDisplay-Italic.otf" />
+    <None Remove="Fonts\PlayfairDisplay-Regular.otf" />
+    <None Remove="Fonts\PlayfairDisplaySC-Black.otf" />
+    <None Remove="Fonts\PlayfairDisplaySC-BlackItalic.otf" />
+    <None Remove="Fonts\PlayfairDisplaySC-Bold.otf" />
+    <None Remove="Fonts\PlayfairDisplaySC-BoldItalic.otf" />
+    <None Remove="Fonts\PlayfairDisplaySC-Italic.otf" />
+    <None Remove="Fonts\PlayfairDisplaySC-Regular.otf" />
+    <None Remove="Logo.png" />
+    <None Remove="MVVM\Views\background.jpg" />
+    <None Remove="MVVM\Views\backgroundlogin2.jpg" />
+    <None Remove="MVVM\Views\Fondo1.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="background.jpg" />
+    <Resource Include="backgroundlogin.jpg" />
+    <Resource Include="backgroundlogin2.jpg" />
+    <Resource Include="Fondo1.jpg" />
+    <Resource Include="Fonts\PlayfairDisplaySC-Regular.otf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HospitalSystem.Core\HospitalSystem.Core.csproj" />
+    <ProjectReference Include="..\HospitalSystem.Data\HospitalSystem.Data.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Fonts\PlayfairDisplay-Black.otf" />
+    <Resource Include="Fonts\PlayfairDisplay-BlackItalic.otf" />
+    <Resource Include="Fonts\PlayfairDisplay-Bold.otf" />
+    <Resource Include="Fonts\PlayfairDisplay-BoldItalic.otf" />
+    <Resource Include="Fonts\PlayfairDisplay-Italic.otf" />
+    <Resource Include="Fonts\PlayfairDisplay-Regular.otf" />
+    <Resource Include="Fonts\PlayfairDisplaySC-Black.otf" />
+    <Resource Include="Fonts\PlayfairDisplaySC-BlackItalic.otf" />
+    <Resource Include="Fonts\PlayfairDisplaySC-Bold.otf" />
+    <Resource Include="Fonts\PlayfairDisplaySC-BoldItalic.otf" />
+    <Resource Include="Fonts\PlayfairDisplaySC-Italic.otf" />
+    <Resource Include="Logo.png" />
+    <Resource Include="MVVM\Views\background.jpg" />
+    <Resource Include="MVVM\Views\backgroundlogin2.jpg" />
+    <Resource Include="MVVM\Views\Fondo1.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MvvmLightLibs" Version="5.4.1.1" />
+  </ItemGroup>
+
+</Project>
